@@ -1,0 +1,5 @@
+@EndUserText.label: 'Flight Service'
+define service Zflight_fansi {
+  expose ZI_CONNECTION_FANSI;
+  expose ZI_FLIGHT_FANSI_R;
+}

@@ -1,0 +1,5 @@
+CLASS zcl_bp_travel_fansi_m DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_travel_fansi_m.
+ENDCLASS.
+
+CLASS zcl_bp_travel_fansi_m IMPLEMENTATION.
+ENDCLASS.
