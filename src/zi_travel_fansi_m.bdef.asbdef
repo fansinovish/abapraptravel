@@ -39,10 +39,11 @@ persistent table zbooking_fansi_m
 lock dependent by _Travel
 authorization dependent by _Travel
 etag master LastChangedAt
+early numbering
 {
   update;
   delete;
-  field ( readonly ) TravelId;//, BookingId;
+  field ( readonly ) TravelId, BookingId;
   association _Travel;
   association _BookingSupp { create; }
   mapping for zbooking_fansi_m
@@ -67,10 +68,11 @@ persistent table zbooksupp_fans_m
 lock dependent by _Travel
 authorization dependent by _Travel
 etag master LastChangedAt
+early numbering
 {
   update;
   delete;
-  field ( readonly ) TravelId, BookingId;//, BookingSupplementId;
+  field ( readonly ) TravelId, BookingId, BookingSupplementId;
   association _Travel;
   association _Booking;
   mapping for zbooksupp_fans_m
