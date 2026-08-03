@@ -22,7 +22,9 @@ define root view entity ZI_TRAVEL_FANSI_M
       currency_code   as CurrencyCode,
       description     as Description,
       overall_status  as OverallStatus,
+      @Semantics.user.createdBy: true
       created_by      as CreatedBy,
+      @Semantics.systemDateTime.createdAt: true
       created_at      as CreatedAt,
       last_changed_by as LastChangedBy,
       //This persistent field plays a special role as field Etag

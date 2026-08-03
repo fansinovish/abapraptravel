@@ -11,7 +11,9 @@ ENDCLASS.
 
 
 
-CLASS zcl_travel_data_generator IMPLEMENTATION.
+CLASS ZCL_TRAVEL_DATA_GENERATOR IMPLEMENTATION.
+
+
   METHOD if_oo_adt_classrun~main.
     out->write( '--> Delete Booking Supplement Data.' ).
     DELETE FROM zbooksupp_fans_m.
@@ -50,5 +52,4 @@ CLASS zcl_travel_data_generator IMPLEMENTATION.
     out->write( '--> Travel Data Inserted.' ).
 
   ENDMETHOD.
-
 ENDCLASS.

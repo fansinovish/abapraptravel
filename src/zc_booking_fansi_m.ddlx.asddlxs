@@ -59,7 +59,7 @@ annotate entity ZC_BOOKING_FANSI_M with
   @UI.identification: [{ position: 50 }]
   @Consumption.valueHelpDefinition: [{ entity: {
                                    name: '/DMO/I_Flight',
-                                   element: 'ConnectionId'
+                                   element: 'ConnectionID'
                                },
                                additionalBinding: [
                                {element: 'AirlineID',

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Approver Travel Application'
+define service ZSR_TRAVEL_APPROVER_FANSI_M {
+  expose ZC_TRAVEL_APPROVER_FANSI_M;
+  expose ZC_BOOKING_APPROVER_FANSI_M;
+}
