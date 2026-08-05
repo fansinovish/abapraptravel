@@ -1,0 +1,99 @@
+managed with additional save implementation in class ZBP_I_EMPLOYEEFTABLE_S unique;
+strict ( 1 );
+with draft;
+define behavior for ZI_EmployeeFTable_S alias EmployeeFTableAll
+draft table ZBC_EMPLOYEF_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( features : instance )
+   TransportRequestID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _EmployeeTable { create ( features : instance ); with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT
+  {
+    create;
+    update;
+  }
+
+  side effects
+  {
+    action SelectCustomizingTransptReq affects
+        $self;
+  }
+
+}
+
+define behavior for ZI_EmployeeFTable alias EmployeeTable ##UNMAPPED_FIELD
+persistent table ZBC_EMPLOYEE_F
+draft table ZBC_EMPLOYEEF_D
+etag master LocalLastChangedAt
+lock dependent by _EmployeeFTableAll
+authorization dependent by _EmployeeFTableAll
+{
+  field ( mandatory : create )
+   EmployeeId;
+
+  field ( readonly )
+   SingletonID,
+   LocalLastChangedAt,
+   ChangedAt;
+
+  field ( readonly : update )
+   EmployeeId;
+
+  field ( notrigger )
+   SingletonID,
+   LocalLastChangedAt,
+   ChangedAt;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) Copy parameter ZD_CopyEmployeeFTableP [1];
+
+  mapping for ZBC_EMPLOYEE_F
+  {
+    EmployeeId = EMPLOYEE_ID;
+    FirstName = FIRST_NAME;
+    LastName = LAST_NAME;
+    Department = DEPARTMENT;
+    JoiningDate = JOINING_DATE;
+    IsActive = IS_ACTIVE;
+    ChangedBy = CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    ChangedAt = CHANGED_AT;
+  }
+
+  association _EmployeeFTableAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT
+  {
+    create;
+    update;
+    delete;
+  }
+
+}
